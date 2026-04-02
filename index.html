@@ -14,6 +14,11 @@
             <a href="#inicio">
                 <img src="assets/logodocespaixão.png" alt="Paixão Docez" class="header-logo">
             </a>
+
+            <button class="menu-toggle" aria-label="Abrir menu">
+                <i class="fa-solid fa-bars"></i>
+            </button>
+
             <nav class="nav">
                 <a href="#inicio">Início</a>
                 <a href="#produtos">Produtos</a>
@@ -396,7 +401,29 @@
 
         const revealElements = document.querySelectorAll('.reveal');
         revealElements.forEach((el) => observer.observe(el));
+
+        const menuToggle = document.querySelector('.menu-toggle');
+const nav = document.querySelector('.nav');
+const navLinks = document.querySelectorAll('.nav a');
+
+// Abre/Fecha o menu ao clicar no ícone
+menuToggle.addEventListener('click', () => {
+    nav.classList.toggle('active');
+    // Muda o ícone de barras para um "X" quando aberto
+    const icon = menuToggle.querySelector('i');
+    icon.classList.toggle('fa-bars');
+    icon.classList.toggle('fa-xmark');
+});
+
+// Fecha o menu automaticamente ao clicar em um link (âncora)
+navLinks.forEach(link => {
+    link.addEventListener('click', () => {
+        nav.classList.remove('active');
+        menuToggle.querySelector('i').classList.replace('fa-xmark', 'fa-bars');
+    });
+});
     </script>
 
+    
 </body>
 </html>
